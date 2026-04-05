@@ -16,7 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun DrawerContent() {
+fun DrawerContent(
+    onNavigateToStatisticsScreen: () -> Unit
+) {
     ModalDrawerSheet { /* Drawer content */
         Column(
             modifier = Modifier.padding(horizontal = 16.dp)
@@ -28,9 +30,11 @@ fun DrawerContent() {
 
             Text("Section 1", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
             NavigationDrawerItem(
-                label = { Text("Item 1") },
+                label = { Text("Navigate to StatisticsScreen") },
                 selected = false,
-                onClick = { /* Handle click */ }
+                onClick = {
+                    onNavigateToStatisticsScreen()
+                }
             )
             NavigationDrawerItem(
                 label = { Text("Item 2") },

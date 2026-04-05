@@ -49,7 +49,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun HomeScreen(
     onNavigateToEditScreen: (String?) -> Unit,
-    onNavigateToDetailScreen: (String?) -> Unit
+    onNavigateToDetailScreen: (String?) -> Unit,
+    onNavigateToStatisticsScreen: () -> Unit
 ) {
     val viewModel: TasksViewModel = viewModel()
     var openViewDialog by remember { mutableStateOf(false) }
@@ -76,7 +77,7 @@ fun HomeScreen(
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
-            DrawerContent()
+            DrawerContent(onNavigateToStatisticsScreen)
         },
     ) {
         Scaffold(
